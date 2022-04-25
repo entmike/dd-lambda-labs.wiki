@@ -22,7 +22,7 @@ STOP: Make sure you have completed the initial steps outlined in [First Time Set
   1. In the **Cloud IDE** (aka Jupyter), click **Terminal** in the Launcher tab.  This will open a terminal session in your GPU Instance.
 
   2. Set up Lambda Stack (10-30 mins):
-     ```
+     ```bash
      LAMBDA_REPO=$(mktemp) && \
        wget -O${LAMBDA_REPO} https://lambdalabs.com/static/misc/lambda-stack-repo.deb && \
        sudo dpkg -i ${LAMBDA_REPO} && rm -f ${LAMBDA_REPO} && \
@@ -31,14 +31,14 @@ STOP: Make sure you have completed the initial steps outlined in [First Time Set
        sudo apt install -y docker.io nvidia-container-toolkit
      ```
   3. Reboot.
-     ```
+     ```bash
      sudo reboot
      ```
      Wait for about 5 mins and re-enter your **Cloud IDE**.
      
   4. Next, we need to switch back to our persistent disk for Docker:
 
-     ```ssh
+     ```bash
      sudo bash
      systemctl stop docker
      cd /var/lib/docker
@@ -50,7 +50,7 @@ STOP: Make sure you have completed the initial steps outlined in [First Time Set
    
   5. Confirm that your previously built images are still present by typing `sudo docker images`.  You should see something like this:
 
-     ```
+     ```bash
      REPOSITORY               TAG         IMAGE ID       CREATED          SIZE
      disco-diffusion          5.1         f2e41f2eb0c8   28 minutes ago   25.1GB
      disco-diffusion-prep     5.1         b325f54b06eb   36 minutes ago   24.7GB
@@ -61,7 +61,7 @@ STOP: Make sure you have completed the initial steps outlined in [First Time Set
 
 (Optional) Running the follow command serves as a sanity check to ensure that your environment is up and running.  If you get to the point of seeing a progress bar for the batch, you can kill the process by pressing **Control+C**.
 
-     ```bash
+   ```bash
      sudo docker run --rm -it \
        -v $(echo ~)/disco-diffusion/images_out:/workspace/code/images_out \
        -v $(echo ~)/disco-diffusion/init_images:/workspace/code/init_images \
@@ -72,7 +72,7 @@ STOP: Make sure you have completed the initial steps outlined in [First Time Set
        -e display_rate=5 \
        -e steps=50 \
        disco-diffusion:5.1 python disco-diffusion-1/disco.py
-    ```
+   ```
      
  ## Cleanly Terminating your GPU Instance
 
@@ -80,7 +80,7 @@ Once you are done with your workloads, as as a reminder, it is important that yo
 
   1. In the **Cloud IDE** (aka Jupyter), click **Terminal** in the Launcher tab.  Type the following:
 
-     ```ssh
+     ```bash
      sudo systemctl stop docker
      sudo umount /var/lib/docker
      sudo shutdown now

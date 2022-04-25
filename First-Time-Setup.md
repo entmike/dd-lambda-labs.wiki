@@ -56,7 +56,7 @@ To quicken the setup time, a Docker image is recommended so that you do not have
 
   2. First, we need to create a persistent disk for Docker that we can save between reboots:
 
-     ```ssh
+     ```bash
      mkdir -p /home/ubuntu/disco-diffusion/init_images
      mkdir -p /home/ubuntu/disco-diffusion/images_out
      sudo bash
@@ -79,7 +79,8 @@ To quicken the setup time, a Docker image is recommended so that you do not have
 ### Clone the Git Repo and build the Docker Image
 
   1. Let's clone the Git repo that contains the Docker build we need:
-     ```ssh
+
+     ```bash
      cd ~/disco-diffusion
      rm -Rf disco-diffusion-1
      git clone https://github.com/entmike/disco-diffusion-1.git
@@ -90,7 +91,7 @@ To quicken the setup time, a Docker image is recommended so that you do not have
 
   2. At this point, the Docker daemon will begin to download several image layers required by the Docker build, and then it will begin to build your prep image which may take up to 30 minutes to complete.  While this is going on, find some coffee or an adult beverage to sip on.  Once the build is complete, continue typing the next commands:
   
-     ```ssh
+     ```bash
      cd ../main
      sudo docker build -t disco-diffusion:5.1 .
      ```
@@ -104,7 +105,7 @@ To quicken the setup time, a Docker image is recommended so that you do not have
 
   1. In the **Cloud IDE** (aka Jupyter), click **Terminal** in the Launcher tab.  Type the following:
 
-     ```ssh
+     ```bash
      sudo systemctl stop docker
      sudo umount /var/lib/docker
      sudo cp /home/ubuntu/disco-diffusion/docker.img /home/ubuntu/disco-diffusion/docker-backup.img
