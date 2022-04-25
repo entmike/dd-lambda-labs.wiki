@@ -32,6 +32,7 @@ Essentially, you will string multiple Docker run commands one after the other in
     -e cuda_device='"cuda:0"' \
     -e width_height='[192,128]' \
     -e steps=50 \
+    -e n_batches=2 \
     -e set_seed=8675309 \
     -e text_prompts='{"0":["peter piper, picking a peck, pickled peppers"]}' \
     -e display_rate=5 \
@@ -49,6 +50,7 @@ Essentially, you will string multiple Docker run commands one after the other in
     -e cuda_device='"cuda:0"' \
     -e width_height='[192,128]' \
     -e steps=50 \
+    -e n_batches=2 \
     -e set_seed=8675309 \
     -e text_prompts='{"0":["she sells sea shells, by the sea shore"]}' \
     -e display_rate=5 \
