@@ -1,6 +1,6 @@
 # Launching your GPU Instance and running a batch
 
-STOP: Make sure you have completed the initial steps outlined [here](README.md) before continuing.
+STOP: Make sure you have completed the initial steps outlined in [First Time Setup](https://github.com/entmike/dd-lambda-labs/wiki/First-Time-Setup) before continuing.
 
 ## Set up the GPU Instance
 
