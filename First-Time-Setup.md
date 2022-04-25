@@ -62,7 +62,7 @@ To quicken the setup time, a Docker image is recommended so that you do not have
      sudo bash
      systemctl stop docker
      mkdir -p /home/ubuntu/disco-diffusion/docker
-     dd if=/dev/zero of=/home/ubuntu/disco-diffusion/docker.img iflag=fullblock bs=1M count=60000 && \
+     dd if=/dev/zero of=/home/ubuntu/disco-diffusion/docker.img iflag=fullblock bs=1M count=85000 && \
        sync && \
        sudo mkfs ext3 -F /home/ubuntu/disco-diffusion/docker.img
      mkdir -p /home/ubuntu/disks/docker
