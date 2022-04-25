@@ -15,7 +15,7 @@ STOP: Make sure you have completed the initial steps outlined in [First Time Set
   7. Read the EULA and click **I agree to the above.**
 
 
-  ### Set up your Environment
+  ## Set up your Environment
 
   This will allow us to restore the image we built previously in persistent filesystem, dramatically saving time by avoiding a rebuild or pull from a Docker registry.
 
@@ -57,24 +57,26 @@ STOP: Make sure you have completed the initial steps outlined in [First Time Set
      nvcr.io/nvidia/pytorch   21.08-py3   9f34357dd551   8 months ago     12.7GB
      ```
      
-   6. Run the following test command:
+## Running a test command:
 
-        ```
-        sudo docker run --rm -it \
-           -v $(echo ~)/disco-diffusion/images_out:/workspace/code/images_out \
-           -v $(echo ~)/disco-diffusion/init_images:/workspace/code/init_images \
-           --gpus=all \
-           --name="disco-diffusion" --ipc=host \
-           --user $(id -u):$(id -g) \
-           -e text_prompts='{"0":["cybernetic organism, artstation, Art by Beksinski, unreal engine"]}' \
-           -e display_rate=20 \
-           -e steps=500 \
-           disco-diffusion:5.1 python disco-diffusion-1/disco.py
-        ```
+(Optional) Running the follow command serves as a sanity check to ensure that your environment is up and running.  If you get to the point of seeing a progress bar for the batch, you can kill the process by pressing **Control+C**.
+
+     ```bash
+     sudo docker run --rm -it \
+       -v $(echo ~)/disco-diffusion/images_out:/workspace/code/images_out \
+       -v $(echo ~)/disco-diffusion/init_images:/workspace/code/init_images \
+       --gpus=all \
+       --name="disco-diffusion" --ipc=host \
+       --user $(id -u):$(id -g) \
+       -e text_prompts='{"0":["cybernetic organism, artstation, Art by Beksinski, unreal engine"]}' \
+       -e display_rate=5 \
+       -e steps=50 \
+       disco-diffusion:5.1 python disco-diffusion-1/disco.py
+    ```
      
- ## Terminating your GPU Instance
+ ## Cleanly Terminating your GPU Instance
 
-  Once you are done with your workloads, as as a reminder, it is important that you unmount your Docker volume and do a clean shutdown to avoid file corruption for your next Docker launch session.
+Once you are done with your workloads, as as a reminder, it is important that you unmount your Docker volume and do a clean shutdown to avoid file corruption for your next Docker launch session.
 
   1. In the **Cloud IDE** (aka Jupyter), click **Terminal** in the Launcher tab.  Type the following:
 
