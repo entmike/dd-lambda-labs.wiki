@@ -5,4 +5,4 @@ The purpose of this wiki to:
 - [First-Time Setup](https://github.com/entmike/dd-lambda-labs/wiki/First-Time-Setup) - Setting up your Lambda Labs environment for the first time
 - [Starting up your GPU Instance](https://github.com/entmike/dd-lambda-labs/wiki/Starting-up-your-GPU-Instance) - Steps to re-launch your GPU Instance and start a job
 - [Set up scripts to run jobs in sequence](https://github.com/entmike/dd-lambda-labs/wiki/Sequential-Jobs)
-- Set up scripts to run jobs in parallelhttps://github.com/entmike/dd-lambda-labs/wiki/_new
+- Set up scripts to run jobs in parallel
