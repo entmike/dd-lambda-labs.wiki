@@ -21,14 +21,9 @@ STOP: Make sure you have completed the initial steps outlined in [First Time Set
 
   1. In the **Cloud IDE** (aka Jupyter), click **Terminal** in the Launcher tab.  This will open a terminal session in your GPU Instance.
 
-  2. Set up Lambda Stack (10-30 mins):
+  2. Make Docker work with the GPU (5-10 mins):
      ```bash
-     LAMBDA_REPO=$(mktemp) && \
-       wget -O${LAMBDA_REPO} https://lambdalabs.com/static/misc/lambda-stack-repo.deb && \
-       sudo dpkg -i ${LAMBDA_REPO} && rm -f ${LAMBDA_REPO} && \
-       sudo apt-get update && sudo apt-get install -y lambda-stack-cuda && \
-       sudo apt install -y containerd && \
-       sudo apt install -y docker.io nvidia-container-toolkit
+     sudo apt install -y nvidia-container-toolkit && sudo systemctl restart docker.service
      ```
   3. Reboot.
      ```bash

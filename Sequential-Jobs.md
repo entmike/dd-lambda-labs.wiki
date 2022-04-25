@@ -25,10 +25,10 @@ Essentially, you will string multiple Docker run commands one after the other in
  sudo docker run --rm -it \
     -v $(echo ~)/disco-diffusion/images_out:/workspace/code/images_out \
     -v $(echo ~)/disco-diffusion/init_images:/workspace/code/init_images \
-    --batch_name='"Batch 1"' \
     --gpus=all \
     --name="disco-diffusion" --ipc=host \
     --user $(id -u):$(id -g) \
+    -e batch_name='"Batch 1"' \
     -e cuda_device='"cuda:0"' \
     -e width_height='[192,128]' \
     -e steps=50 \
@@ -42,10 +42,10 @@ Essentially, you will string multiple Docker run commands one after the other in
  sudo docker run --rm -it \
     -v $(echo ~)/disco-diffusion/images_out:/workspace/code/images_out \
     -v $(echo ~)/disco-diffusion/init_images:/workspace/code/init_images \
-    --batch_name='"Batch 2"' \
     --gpus=all \
     --name="disco-diffusion" --ipc=host \
     --user $(id -u):$(id -g) \
+    -e batch_name='"Batch 2"' \
     -e cuda_device='"cuda:0"' \
     -e width_height='[192,128]' \
     -e steps=50 \
