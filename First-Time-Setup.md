@@ -35,13 +35,6 @@
 
   Once your instance has changed from status **Booting** to **?**, your GPU Instance is ready to use.
 
-## Troubleshooting a GPU Instance
-
-If you believe that your GPU Instance has become non-responsive, you can hard restart it.
-
-  1. Visit the [Lambda Labs GPU Instances](https://lambdalabs.com/cloud/dashboard/instances) page.
-  2. Checkmark the instance that you want to terminate, and then click the **Restart** button at the top-right of the page.
-
 ## Accessing your GPU Instance
 
 There are a few different ways that you can connect to your instance.  For sake of simplicity, we will cover connecting to the **Cloud IDE**, as it requires no installation and can be accessed solely from a browser.
