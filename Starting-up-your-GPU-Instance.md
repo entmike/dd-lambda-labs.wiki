@@ -1,4 +1,4 @@
-# Launching your GPU Instance and running a batch
+# Prerequisites
 
 STOP: Make sure you have completed the initial steps outlined in [First Time Setup](https://github.com/entmike/dd-lambda-labs/wiki/First-Time-Setup) before continuing.
 
@@ -15,7 +15,7 @@ STOP: Make sure you have completed the initial steps outlined in [First Time Set
   7. Read the EULA and click **I agree to the above.**
 
 
-  ### Change the Docker persistance location to your filesystem
+  ### Change the Docker persistence location to your filesystem
 
   This will allow us to restore the image we built previously in persistent filesystem, dramatically saving time by avoiding a rebuild or pull from a Docker registry.
 
