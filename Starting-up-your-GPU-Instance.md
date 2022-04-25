@@ -25,13 +25,8 @@ STOP: Make sure you have completed the initial steps outlined in [First Time Set
      ```bash
      sudo apt install -y nvidia-container-toolkit && sudo systemctl restart docker.service
      ```
-  3. Reboot.
-     ```bash
-     sudo reboot
-     ```
-     Wait for about 5 mins and re-enter your **Cloud IDE**.
-     
-  4. Next, we need to switch back to our persistent disk for Docker:
+
+  3. Next, we need to switch back to our persistent disk for Docker:
 
      ```bash
      sudo bash
@@ -43,7 +38,7 @@ STOP: Make sure you have completed the initial steps outlined in [First Time Set
      exit
      ```
    
-  5. Confirm that your previously built images are still present by typing `sudo docker images`.  You should see something like this:
+  4. (Optional) Confirm that your previously built images are still present by typing `sudo docker images`.  You should see something like this:
 
      ```bash
      REPOSITORY               TAG         IMAGE ID       CREATED          SIZE
