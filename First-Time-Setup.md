@@ -1,9 +1,9 @@
-## Pre-requisites
+# Prerequisites
 
   - A Lambda Labs account
   - Money
 
-## Set up an SSH key
+# Set up an SSH key
 
   Before creating a Lambda Labs GPU Instance, you will need to create an SSH key.  This is your private key that you will assign later to a GPU Instance.
 
@@ -13,7 +13,7 @@
   4. Provide a title for the key, and click **Create**.
   5. A file download dialog box will appear.  Save the `.pem` file somewhere safe on your computer.
 
-## Create a Storage Filesystem
+# Create a Storage Filesystem
 
   A storage filesystem will allow you to attach it to your GPU instance, thus saving your DD renders in a permanent place.
 
@@ -21,7 +21,7 @@
   2. Click **Create filesystem**
   3. Provide a filesystem name of `disco-diffusion` and click **Create filesystem**
 
-## Set up a GPU Instance
+# Set up a GPU Instance
 
   The GPU Instance is a VM that will be assigned a GPU to handle your DD workloads.  Note that the "meter is running" once launched, and will continue to run until terminated.
 
@@ -35,7 +35,7 @@
 
   Once your instance has changed from status **Booting** to **?**, your GPU Instance is ready to use.
 
-## Accessing your GPU Instance
+# Accessing your GPU Instance
 
 There are a few different ways that you can connect to your instance.  For sake of simplicity, we will cover connecting to the **Cloud IDE**, as it requires no installation and can be accessed solely from a browser.
 
@@ -44,13 +44,15 @@ There are a few different ways that you can connect to your instance.  For sake 
 
 This will launch in a new browser tab a Jupyter Notebook instance.  Once loaded, you will be able to run notebooks and Python script as you would on a normal Jupyter notebook.  In the lefthand side of the page, you should see your filesystem folder you created and assigned to your instance.  Make note of it, for sake of these instructions, the filesystem `disco-diffusion` will be used in examples.
 
-## Setting up Docker Container Build containing DD (First Time Setup ONLY)
+# Setting up Docker Container Build containing DD (First Time Setup ONLY)
 
 To quicken the setup time, a Docker image is recommended so that you do not have to battle Python/PIP/CUDA/Tensorflow dependencies.
 
-### Change the Docker persistance location to your filesystem
+## Change the Docker persistence location to your filesystem
 
   This will allow us to save the image we are about to build in persistent filesystem, dramatically speeding up subsequent jobs you may wish to run later.
+
+**DO NOT** run this again unless you've managed to completely mess up your Docker build(s) or just want to completely rebuild your Docker images because something went really wrong.
 
   1. In the **Cloud IDE** (aka Jupyter), click **Terminal** in the Launcher tab.  This will open a terminal session in your GPU Instance.
 
@@ -76,7 +78,7 @@ To quicken the setup time, a Docker image is recommended so that you do not have
      exit
      ```
 
-### Clone the Git Repo and build the Docker Image
+## Clone the Git Repo and build the Docker Image
 
   1. Let's clone the Git repo that contains the Docker build we need:
 
@@ -95,11 +97,12 @@ To quicken the setup time, a Docker image is recommended so that you do not have
      cd ../main
      sudo docker build -t disco-diffusion:5.1 .
      ```
+
      This step of the build will take the previous half of your build containing the downloaded model files, and then build the DD environment for you.  This step takes around 15 minutes, depending on internet speeds, etc.
 
   3. Once this part of the build is completed, the hard part is over.  Barring you completely tanking your `disco-diffusion` filesystem, or pulling a new Docker build spec, you will not have to run these initial steps again.  At this point, you may terminate your GPU instance.
 
-  ## Terminating a GPU Instance
+# Cleanly Terminating a GPU Instance
 
   It is important that you unmount your Docker volume and do a clean shutdown to avoid file corruption for your next Docker launch session.
 
