@@ -15,7 +15,7 @@ STOP: Make sure you have completed the initial steps outlined in [First Time Set
   7. Read the EULA and click **I agree to the above.**
 
 
-  ### Change the Docker persistence location to your filesystem
+  ### Set up your Environment
 
   This will allow us to restore the image we built previously in persistent filesystem, dramatically saving time by avoiding a rebuild or pull from a Docker registry.
 
@@ -57,20 +57,20 @@ STOP: Make sure you have completed the initial steps outlined in [First Time Set
      nvcr.io/nvidia/pytorch   21.08-py3   9f34357dd551   8 months ago     12.7GB
      ```
      
-     Run the following test command:
+   6. Run the following test command:
 
-     ```
-     sudo docker run --rm -it \
-        -v $(echo ~)/disco-diffusion/images_out:/workspace/code/images_out \
-        -v $(echo ~)/disco-diffusion/init_images:/workspace/code/init_images \
-        --gpus=all \
-        --name="disco-diffusion" --ipc=host \
-        --user $(id -u):$(id -g) \
-        -e text_prompts='{"0":["cybernetic organism, artstation, Art by Beksinski, unreal engine"]}' \
-        -e display_rate=20 \
-        -e steps=500 \
-        disco-diffusion:5.1 python disco-diffusion-1/disco.py
-     ```
+        ```
+        sudo docker run --rm -it \
+           -v $(echo ~)/disco-diffusion/images_out:/workspace/code/images_out \
+           -v $(echo ~)/disco-diffusion/init_images:/workspace/code/init_images \
+           --gpus=all \
+           --name="disco-diffusion" --ipc=host \
+           --user $(id -u):$(id -g) \
+           -e text_prompts='{"0":["cybernetic organism, artstation, Art by Beksinski, unreal engine"]}' \
+           -e display_rate=20 \
+           -e steps=500 \
+           disco-diffusion:5.1 python disco-diffusion-1/disco.py
+        ```
      
  ## Terminating your GPU Instance
 
