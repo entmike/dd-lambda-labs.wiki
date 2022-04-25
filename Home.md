@@ -2,7 +2,7 @@
 
 The purpose of this wiki to:
 
-- Lay out the steps to get Disco Diffusion set up using Lambda Labs
-- Lay out step to re-launch your GPU Instance and start a job
+- [First-Time Setup](https://github.com/entmike/dd-lambda-labs/wiki/First-Time-Setup) - Setting up your Lambda Labs environment for the first time
+- [Starting up your GPU Instance] - Steps to re-launch your GPU Instance and start a job
 - Set up scripts to run jobs in sequence
 - Set up scripts to run jobs in parallel
