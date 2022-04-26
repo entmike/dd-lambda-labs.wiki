@@ -21,20 +21,18 @@ STOP: Make sure you have completed the initial steps outlined in [First Time Set
 
   1. In the **Cloud IDE** (aka Jupyter), click **Terminal** in the Launcher tab.  This will open a terminal session in your GPU Instance.
 
-  2. Make Docker work with the GPU (5-10 mins):
-     ```bash
-     sudo apt install -y nvidia-container-toolkit && sudo systemctl restart docker.service
-     ```
-
-  3. Next, we need to switch back to our persistent disk for Docker:
+  2. To make Docker work with the GPU and switch back to our persistent disk for Docker, run the following commands:
 
      ```bash
      sudo bash
+     apt install -y nvidia-container-toolkit
+     systemctl restart docker.service
      systemctl stop docker
      cd /var/lib/docker
      rm -Rf *
      mount -o loop /home/ubuntu/disco-diffusion/docker.img /var/lib/docker   
      systemctl start docker
+     exit
      exit
      ```
    
