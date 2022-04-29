@@ -1,3 +1,5 @@
+As code changes and enhancements are done at the https://github.com/entmike/disco-diffusion-1 repo, you will want to rebuild your Docker image in order to take advantage of new features or bug fixes.  This page explains the process to rebuild the docker image quickly.
+
 # Prerequisites
 
 STOP: Make sure you have completed the initial steps outlined in [First Time Setup](https://github.com/entmike/dd-lambda-labs/wiki/First-Time-Setup) before continuing.  Also make sure your Docker daemon has its filesystem pointed to your persistent disk image as documented in [Set up your Environment](https://github.com/entmike/dd-lambda-labs/wiki/Starting-up-your-GPU-Instance#set-up-your-environment).
