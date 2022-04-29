@@ -73,6 +73,8 @@ You only need to do this if:
 Be warned this takes a while to rebuild, so only do it if you need to.
 
 ```
+sudo docker image rm disco-diffusion-prep:5.1
+sudo docker image rm disco-diffusion:5.1
 bash
 cd ~/disco-diffusion/docker/prep
 sudo docker build -t disco-diffusion-prep:5.1 .
