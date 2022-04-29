@@ -144,3 +144,8 @@ sudo systemctl stop docker
 sudo umount /var/lib/docker
 sudo cp /home/ubuntu/disco-diffusion/docker.img /home/ubuntu/disco-diffusion/docker-backup.img
 ```
+If you plan on running some batches after your backup, just type this and you are back in business:
+```bash
+sudo mount -o loop /home/ubuntu/disco-diffusion/docker.img /var/lib/docker   
+sudo systemctl start docker
+```
