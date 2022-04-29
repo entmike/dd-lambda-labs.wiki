@@ -5,7 +5,7 @@ As code changes and enhancements are done at the https://github.com/entmike/disc
 STOP: Make sure you have completed the initial steps outlined in [First Time Setup](https://github.com/entmike/dd-lambda-labs/wiki/First-Time-Setup) before continuing.  Also make sure your Docker daemon has its filesystem pointed to your persistent disk image as documented in [Set up your Environment](https://github.com/entmike/dd-lambda-labs/wiki/Starting-up-your-GPU-Instance#set-up-your-environment).
 
 ```bash
-cd disco-diffusion/disco-diffusion-1
+cd ~/disco-diffusion/disco-diffusion-1
 git pull
 ```
 You will see any repo changes come across like this:
