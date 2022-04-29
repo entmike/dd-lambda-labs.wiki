@@ -97,3 +97,12 @@ sudo docker build -t disco-diffusion:5.1 .
      -e steps=50 \
      disco-diffusion:5.1 python disco-diffusion-1/disco.py
    ```
+
+## Taking a backup
+After confirming that your rebuild is working, it never hurts to take a quick backup of your Docker disk persistence, in the event that you want to quickly recover if something bad happens to `docker.img`.
+
+```bash
+sudo systemctl stop docker
+sudo umount /var/lib/docker
+sudo cp /home/ubuntu/disco-diffusion/docker.img /home/ubuntu/disco-diffusion/docker-backup.img
+```
