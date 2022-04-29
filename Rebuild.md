@@ -75,9 +75,9 @@ Be warned this takes a while to rebuild, so only do it if you need to.
 ```bash
 sudo docker image rm disco-diffusion-prep:5.1
 sudo docker image rm disco-diffusion:5.1
-cd ~/disco-diffusion/docker/prep
+cd ~/disco-diffusion/disco-diffusion-1/docker/prep
 sudo docker build -t disco-diffusion-prep:5.1 .
-cd ~/disco-diffusion/docker/main
+cd ~/disco-diffusion/disco-diffusion-1/docker/main
 sudo docker build -t disco-diffusion:5.1 .
 ```
 
