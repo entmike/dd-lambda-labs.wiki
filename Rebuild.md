@@ -96,6 +96,45 @@ sudo docker build -t disco-diffusion:5.1 .
      -e steps=50 \
      disco-diffusion:5.1 python disco-diffusion-1/disco.py
    ```
+The docker process should look something similar to this:
+   ```
++-----------------------------------------------------------------------------+
+| NVIDIA-SMI 470.103.01   Driver Version: 470.103.01   CUDA Version: 11.4     |
+|-------------------------------+----------------------+----------------------+
+| GPU  Name        Persistence-M| Bus-Id        Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp  Perf  Pwr:Usage/Cap|         Memory-Usage | GPU-Util  Compute M. |
+|                               |                      |               MIG M. |
+|===============================+======================+======================|
+|   0  NVIDIA RTX A6000    On   | 00000000:06:00.0 Off |                  Off |
+| 30%   35C    P8    17W / 300W |      3MiB / 48685MiB |      0%      Default |
+|                               |                      |                  N/A |
++-------------------------------+----------------------+----------------------+
+                                                                               
++-----------------------------------------------------------------------------+
+| Processes:                                                                  |
+|  GPU   GI   CI        PID   Type   Process name                  GPU Memory |
+|        ID   ID                                                   Usage      |
+|=============================================================================|
+|  No running processes found                                                 |
++-----------------------------------------------------------------------------+
+
+Using device: cuda:0
+🌱 Randomly using seed: 330609176
+💻 Starting Run: TimeToDisco(2) at frame 0
+Prepping models...
+🤖 Loading model 'ViT-B/32'...
+🤖 Loading model 'ViT-B/16'...
+🤖 Loading model 'RN50'...
+🤖 Loading secondary model...
+🤖 Loading LPIPS...
+🌱 Seed used: 330609176
+Frame 0 📝 Prompt: ['cybernetic organism, artstation, Art by Beksinski, unreal engine']
+Batches:   0%|          | 0/50 [00:00<?, ?it/s]
+100%|███████████████████████████████████████████████████████████████████████████████| 40/40 [01:10<00:00,  1.76s/it]
+Batches:   0%|          | 0/50 [00:00<?, ?it/s]
+ 60%|███████████████████████████████████████████████▍                               | 24/40 [00:40<00:27,  1.69s/it]
+```
+You may press **Control+C** at this point to kill the test job.
 
 ## Taking a backup
 After confirming that your rebuild is working, it never hurts to take a quick backup of your Docker disk persistence, in the event that you want to quickly recover if something bad happens to `docker.img`.
