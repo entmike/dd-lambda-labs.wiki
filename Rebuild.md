@@ -58,7 +58,7 @@ Usually, only the code layer needs a rebuild as code changes happen.  Follow the
 Go to `docker/main` and rebuild `disco-diffusion` image:
 
 ```bash
-cd ~/disco-diffusion/docker/main
+cd ~/disco-diffusion/disco-diffusion-1/docker/main
 sudo docker build -t disco-diffusion:5.1 .
 ```
 
