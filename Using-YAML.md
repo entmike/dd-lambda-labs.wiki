@@ -17,7 +17,7 @@ sudo docker run --rm -it \
     --gpus=all \
     --name="disco-diffusion" --ipc=host \
     --user $(id -u):$(id -g) \
-    disco-diffusion:5.1 python disco-diffusion-1/disco.py --config_file=~/disco-diffusion/configs/example.yml
+    disco-diffusion:5.1 python disco-diffusion-1/disco.py --config_file=configs/example.yml
 ```
 
 # Sequential Run
@@ -48,7 +48,7 @@ sudo docker run --rm -it \
     --gpus=all \
     --name="disco-diffusion" --ipc=host \
     --user $(id -u):$(id -g) \
-    disco-diffusion:5.1 python disco-diffusion-1/disco.py --config_file=~/disco-diffusion/configs/batch1.yml
+    disco-diffusion:5.1 python disco-diffusion-1/disco.py --config_file=configs/batch1.yml
 
 sudo docker run --rm -it \
     -v $(echo ~)/disco-diffusion/images_out:/workspace/code/images_out \
@@ -57,7 +57,7 @@ sudo docker run --rm -it \
     --gpus=all \
     --name="disco-diffusion" --ipc=host \
     --user $(id -u):$(id -g) \
-    disco-diffusion:5.1 python disco-diffusion-1/disco.py --config_file=~/disco-diffusion/configs/batch2.yml
+    disco-diffusion:5.1 python disco-diffusion-1/disco.py --config_file=configs/batch2.yml
 ```
 
 ## Run It!
