@@ -24,18 +24,15 @@ STOP: Make sure you have completed the initial steps outlined in [First Time Set
   2. To make Docker work with the GPU and switch back to our persistent disk for Docker, run the following commands:
 
      ```bash
-     sudo bash
-     systemctl stop docker
-     umount /var/lib/docker
-     apt install -y nvidia-container-toolkit
-     systemctl restart docker.service
-     systemctl stop docker
-     cd /var/lib/docker
-     rm -Rf *
-     mount -o loop /home/ubuntu/disco-diffusion/docker.img /var/lib/docker   
-     systemctl start docker
-     docker images
-     exit
+     sudo systemctl stop docker
+     sudo umount /var/lib/docker
+     sudo apt install -y nvidia-container-toolkit
+     sudo systemctl stop docker
+     sudo mv /var/lib/docker /var/lib/olddocker
+     sudo mkdir /var/lib/docker
+     sudo mount -o loop /home/ubuntu/disco-diffusion/docker.img /var/lib/docker
+     sudo systemctl start docker
+     sudo docker images
      ```
    
   4. (Optional) Confirm that your previously built images are still present by typing `sudo docker images`.  You should see something like this:
