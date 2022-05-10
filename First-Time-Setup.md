@@ -59,23 +59,19 @@ To quicken the setup time, a Docker image is recommended so that you do not have
   2. First, we need to create a persistent disk for Docker that we can save between reboots:
 
      ```bash
+     sudo systemctl stop docker
      mkdir -p /home/ubuntu/disco-diffusion/init_images
      mkdir -p /home/ubuntu/disco-diffusion/images_out
-     sudo bash
-     systemctl stop docker
-     mkdir -p /home/ubuntu/disco-diffusion/docker
-     dd if=/dev/zero of=/home/ubuntu/disco-diffusion/docker.img iflag=fullblock bs=1M count=85000 && \
-       sync && \
-       sudo mkfs ext3 -F /home/ubuntu/disco-diffusion/docker.img
+     dd if=/dev/zero of=/home/ubuntu/disco-diffusion/docker.img iflag=fullblock bs=1M count=85000 && sync
+     mkfs ext3 -F /home/ubuntu/disco-diffusion/docker.img
      mkdir -p /home/ubuntu/disks/docker
-     mount -o loop /home/ubuntu/disco-diffusion/docker.img /home/ubuntu/disks/docker
-     cd /var/lib/docker && mv * /home/ubuntu/disks/docker && cd -
-     rmdir /var/lib/docker
-     mkdir /var/lib/docker
-     umount disks/docker/
-     mount -o loop /home/ubuntu/disco-diffusion/docker.img /var/lib/docker
-     systemctl start docker
-     exit
+     sudo mount -o loop /home/ubuntu/disco-diffusion/docker.img /home/ubuntu/disks/docker
+     sudo bash -c "cd /var/lib/docker && mv * /home/ubuntu/disks/docker"
+     sudo rmdir /var/lib/docker
+     sudo mkdir /var/lib/docker
+     sudo umount disks/docker/
+     sudo mount -o loop /home/ubuntu/disco-diffusion/docker.img /var/lib/docker
+     sudo systemctl start docker
      ```
 
 ## Clone the Git Repo and build the Docker Image
@@ -86,8 +82,7 @@ To quicken the setup time, a Docker image is recommended so that you do not have
      cd ~/disco-diffusion
      rm -Rf disco-diffusion-1
      git clone https://github.com/entmike/disco-diffusion-1.git
-     cd disco-diffusion-1
-     cd docker/prep
+     cd disco-diffusion-1/prep
      sudo docker build -t disco-diffusion-prep:5.1 .
      ```
 
@@ -96,25 +91,22 @@ To quicken the setup time, a Docker image is recommended so that you do not have
      ```bash
      cd ../main
      sudo docker build -t disco-diffusion:5.1 .
+     cd ~
      ```
 
-     This step of the build will take the previous half of your build containing the downloaded model files, and then build the DD environment for you.  This step takes around 15 minutes, depending on internet speeds, etc.
+     This step of the build will take the previous half of your build containing the downloaded model files, and then build the DD environment for you.  This step takes around 15-30 minutes, depending on internet speeds, etc.
 
   3. Once this part of the build is completed, the hard part is over.  Barring you completely tanking your `disco-diffusion` filesystem, or pulling a new Docker build spec, you will not have to run these initial steps again.  At this point, you may terminate your GPU instance.
 
-# Cleanly Terminating a GPU Instance
+# Make a Backup!
 
-  It is important that you unmount your Docker volume and do a clean shutdown to avoid file corruption for your next Docker launch session.
+  It is important to make a backup of your Docker image in case something becomes corrupted.  If you do not make a backup and something bad happens, you will need to start these instructions all over to recover.
 
   1. In the **Cloud IDE** (aka Jupyter), click **Terminal** in the Launcher tab.  Type the following:
 
      ```bash
      sudo systemctl stop docker
      sudo umount /var/lib/docker
-     sudo cp /home/ubuntu/disco-diffusion/docker.img /home/ubuntu/disco-diffusion/docker-backup.img
-     sudo shutdown now
+     cp /home/ubuntu/disco-diffusion/docker.img /home/ubuntu/disco-diffusion/docker-backup.img
      ```
-  1. Visit the [Lambda Labs GPU Instances](https://lambdalabs.com/cloud/dashboard/instances) page.
-  2. Checkmark the instance that you want to terminate, and then click the **Terminate** button at the top-right of the page.
-
   For next steps, please read the [Starting up your GPU Instance](https://github.com/entmike/dd-lambda-labs/wiki/Starting-up-your-GPU-Instance) document.  At this point, you may terminate your GPU instance until you are ready to proceed with the next part.
