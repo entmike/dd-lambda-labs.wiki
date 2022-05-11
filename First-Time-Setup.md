@@ -83,7 +83,7 @@ To quicken the setup time, a Docker image is recommended so that you do not have
      cd ~/disco-diffusion
      rm -Rf disco-diffusion-1
      git clone https://github.com/entmike/disco-diffusion-1.git
-     cd disco-diffusion-1/prep
+     cd disco-diffusion-1/docker/prep
      sudo docker build -t disco-diffusion-prep:5.1 .
      ```
 
