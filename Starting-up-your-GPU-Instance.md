@@ -57,13 +57,14 @@ STOP: Make sure you have completed the initial steps outlined in [First Time Set
        -v $(echo ~)/disco-diffusion/images_out:/workspace/code/images_out \
        -v $(echo ~)/disco-diffusion/init_images:/workspace/code/init_images \
        -v $(echo ~)/disco-diffusion/configs:/workspace/code/configs \
+       -v $(echo ~)/disco-diffusion/models:/workspace/code/models \
        --gpus=all \
        --name="disco-diffusion" --ipc=host \
        --user $(id -u):$(id -g) \
        -e text_prompts='{"0":["cybernetic organism, artstation, Art by Beksinski, unreal engine"]}' \
        -e display_rate=5 \
        -e steps=50 \
-       disco-diffusion:5.1 python disco-diffusion-1/disco.py
+       entmike/disco-diffusion-1 python disco.py
    ```
      
  ## Cleanly Terminating your GPU Instance
