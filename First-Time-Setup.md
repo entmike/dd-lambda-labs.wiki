@@ -63,6 +63,7 @@ To quicken the setup time, a Docker image is recommended so that you do not have
      mkdir -p /home/ubuntu/disco-diffusion/init_images
      mkdir -p /home/ubuntu/disco-diffusion/images_out
      mkdir -p /home/ubuntu/disco-diffusion/configs
+     mkdir -p /home/ubuntu/disco-diffusion/models
      dd if=/dev/zero of=/home/ubuntu/disco-diffusion/docker.img iflag=fullblock bs=1M count=85000 && sync
      mkfs ext3 -F /home/ubuntu/disco-diffusion/docker.img
      mkdir -p /home/ubuntu/disks/docker
@@ -75,33 +76,17 @@ To quicken the setup time, a Docker image is recommended so that you do not have
      sudo systemctl start docker
      ```
 
-## Clone the Git Repo and build the Docker Image
+## Pull the Docker Image
 
-  1. Let's clone the Git repo that contains the Docker build we need:
+  1. Let's pull the `entmike/disco-diffusion-1` docker image:
 
      ```bash
-     cd ~/disco-diffusion
-     rm -Rf disco-diffusion-1
-     git clone https://github.com/entmike/disco-diffusion-1.git
-     cd disco-diffusion-1/docker/prep
-     sudo docker build -t disco-diffusion-prep:5.1 .
+     sudo docker pull entmike/disco-diffusion-1
      ```
-
-  2. At this point, the Docker daemon will begin to download several image layers required by the Docker build, and then it will begin to build your prep image which may take up to 30 minutes to complete.  While this is going on, find some coffee or an adult beverage to sip on.  Once the build is complete, continue typing the next commands:
-  
-     ```bash
-     cd ../main
-     sudo docker build -t disco-diffusion:5.1 .
-     cd ~
-     ```
-
-     This step of the build will take the previous half of your build containing the downloaded model files, and then build the DD environment for you.  This step takes around 15-30 minutes, depending on internet speeds, etc.
-
-  3. Once this part of the build is completed, the hard part is over.  Barring you completely tanking your `disco-diffusion` filesystem, or pulling a new Docker build spec, you will not have to run these initial steps again.  At this point, you may terminate your GPU instance.
 
 # Make a Backup!
 
-  It is important to make a backup of your Docker image in case something becomes corrupted.  If you do not make a backup and something bad happens, you will need to start these instructions all over to recover.
+  It is important to make a backup of your Docker disk image in case something becomes corrupted.  If you do not make a backup and something bad happens, you will need to start these instructions all over to recover.
 
   1. In the **Cloud IDE** (aka Jupyter), click **Terminal** in the Launcher tab.  Type the following:
 
