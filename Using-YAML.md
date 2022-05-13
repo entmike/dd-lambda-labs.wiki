@@ -43,22 +43,24 @@ Essentially, you will string multiple Docker run commands one after the other in
 
 ```bash
 sudo docker run --rm -it \
-    -v $(echo ~)/disco-diffusion/images_out:/workspace/code/images_out \
-    -v $(echo ~)/disco-diffusion/init_images:/workspace/code/init_images \
-    -v $(echo ~)/disco-diffusion/configs:/workspace/code/configs \
+    -v $(echo ~)/disco-diffusion/images_out:/workspace/disco-diffusion-1/images_out \
+    -v $(echo ~)/disco-diffusion/init_images:/workspace/disco-diffusion-1/init_images \
+    -v $(echo ~)/disco-diffusion/configs:/workspace/disco-diffusion-1/configs \
+    -v $(echo ~)/disco-diffusion/models:/workspace/disco-diffusion-1/models \
     --gpus=all \
     --name="disco-diffusion" --ipc=host \
     --user $(id -u):$(id -g) \
-    disco-diffusion:5.1 python disco-diffusion-1/disco.py --config_file=configs/batch1.yml
+    entmike/disco-diffusion-1 python disco.py --config_file=configs/batch1.yml
 
 sudo docker run --rm -it \
-    -v $(echo ~)/disco-diffusion/images_out:/workspace/code/images_out \
-    -v $(echo ~)/disco-diffusion/init_images:/workspace/code/init_images \
-    -v $(echo ~)/disco-diffusion/configs:/workspace/code/configs \
+    -v $(echo ~)/disco-diffusion/images_out:/workspace/disco-diffusion-1/images_out \
+    -v $(echo ~)/disco-diffusion/init_images:/workspace/disco-diffusion-1/init_images \
+    -v $(echo ~)/disco-diffusion/configs:/workspace/disco-diffusion-1/configs \
+    -v $(echo ~)/disco-diffusion/models:/workspace/disco-diffusion-1/models \
     --gpus=all \
     --name="disco-diffusion" --ipc=host \
     --user $(id -u):$(id -g) \
-    disco-diffusion:5.1 python disco-diffusion-1/disco.py --config_file=configs/batch2.yml
+    entmike/disco-diffusion-1 python disco.py --config_file=configs/batch2.yml
 ```
 
 ## Run It!
