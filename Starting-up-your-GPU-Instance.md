@@ -54,10 +54,10 @@ STOP: Make sure you have completed the initial steps outlined in [First Time Set
 
    ```bash
      sudo docker run --rm -it \
-       -v $(echo ~)/disco-diffusion/images_out:/workspace/code/images_out \
-       -v $(echo ~)/disco-diffusion/init_images:/workspace/code/init_images \
-       -v $(echo ~)/disco-diffusion/configs:/workspace/code/configs \
-       -v $(echo ~)/disco-diffusion/models:/workspace/code/models \
+       -v $(echo ~)/disco-diffusion/images_out:/workspace/disco-diffusion-1/images_out \
+       -v $(echo ~)/disco-diffusion/init_images:/workspace/disco-diffusion-1/init_images \
+       -v $(echo ~)/disco-diffusion/configs:/workspace/disco-diffusion-1/configs \
+       -v $(echo ~)/disco-diffusion/models:/workspace/disco-diffusion-1/models \
        --gpus=all \
        --name="disco-diffusion" --ipc=host \
        --user $(id -u):$(id -g) \
