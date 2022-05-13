@@ -27,6 +27,10 @@ STOP: Make sure you have completed the initial steps outlined in [First Time Set
      sudo systemctl stop docker
      sudo umount /var/lib/docker
      sudo apt install -y nvidia-container-toolkit
+     ```
+
+  3. Next, run these:
+     ```
      sudo systemctl stop docker
      sudo mv /var/lib/docker /var/lib/olddocker
      sudo mkdir /var/lib/docker
