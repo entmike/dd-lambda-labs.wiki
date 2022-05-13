@@ -23,8 +23,10 @@ Essentially, you will string multiple Docker run commands one after the other in
 ```sh
 # Batch 1
  sudo docker run --rm -it \
-    -v $(echo ~)/disco-diffusion/images_out:/workspace/code/images_out \
-    -v $(echo ~)/disco-diffusion/init_images:/workspace/code/init_images \
+    -v $(echo ~)/disco-diffusion/images_out:/workspace/disco-diffusion-1/images_out \
+    -v $(echo ~)/disco-diffusion/init_images:/workspace/disco-diffusion-1/init_images \
+    -v $(echo ~)/disco-diffusion/configs:/workspace/disco-diffusion-1/configs \
+    -v $(echo ~)/disco-diffusion/models:/workspace/disco-diffusion-1/models \
     --gpus=all \
     --name="disco-diffusion" --ipc=host \
     --user $(id -u):$(id -g) \
@@ -37,12 +39,14 @@ Essentially, you will string multiple Docker run commands one after the other in
     -e text_prompts='{"0":["peter piper, picking a peck, pickled peppers"]}' \
     -e display_rate=5 \
     -e steps=50 \
-    disco-diffusion:5.1 python disco-diffusion-1/disco.py
+    entmike/disco-diffusion-1 python disco.py
 
 # Batch 2
  sudo docker run --rm -it \
-    -v $(echo ~)/disco-diffusion/images_out:/workspace/code/images_out \
-    -v $(echo ~)/disco-diffusion/init_images:/workspace/code/init_images \
+    -v $(echo ~)/disco-diffusion/images_out:/workspace/disco-diffusion-1/images_out \
+    -v $(echo ~)/disco-diffusion/init_images:/workspace/disco-diffusion-1/init_images \
+    -v $(echo ~)/disco-diffusion/configs:/workspace/disco-diffusion-1/configs \
+    -v $(echo ~)/disco-diffusion/models:/workspace/disco-diffusion-1/models \
     --gpus=all \
     --name="disco-diffusion" --ipc=host \
     --user $(id -u):$(id -g) \
@@ -55,7 +59,7 @@ Essentially, you will string multiple Docker run commands one after the other in
     -e text_prompts='{"0":["she sells sea shells, by the sea shore"]}' \
     -e display_rate=5 \
     -e steps=50 \
-    disco-diffusion:5.1 python disco-diffusion-1/disco.py
+    entmike/disco-diffusion-1 python disco.py
 ```
 
 # Run your script
