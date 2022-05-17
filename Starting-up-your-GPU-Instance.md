@@ -27,6 +27,11 @@ STOP: Make sure you have completed the initial steps outlined in [First Time Set
      sudo systemctl stop docker
      sudo umount /var/lib/docker
      sudo apt install -y nvidia-container-toolkit
+     ```
+   
+  3. Next, run these:
+
+     ```bash
      sudo systemctl stop docker
      sudo mv /var/lib/docker /var/lib/olddocker
      sudo mkdir /var/lib/docker
@@ -36,7 +41,7 @@ STOP: Make sure you have completed the initial steps outlined in [First Time Set
      sudo docker images
      ```
    
-  4. (Optional) Confirm that your previously built images are still present by typing `sudo docker images`.  You should see something like this:
+     You should see something like this:
 
      ```bash
      REPOSITORY                  TAG         IMAGE ID       CREATED          SIZE
