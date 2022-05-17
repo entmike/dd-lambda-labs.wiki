@@ -42,10 +42,9 @@ STOP: Make sure you have completed the initial steps outlined in [First Time Set
   4. (Optional) Confirm that your previously built images are still present by typing `sudo docker images`.  You should see something like this:
 
      ```bash
-     REPOSITORY               TAG         IMAGE ID       CREATED          SIZE
-     disco-diffusion          5.1         f2e41f2eb0c8   28 minutes ago   25.1GB
-     disco-diffusion-prep     5.1         b325f54b06eb   36 minutes ago   24.7GB
-     nvcr.io/nvidia/pytorch   21.08-py3   9f34357dd551   8 months ago     12.7GB
+     REPOSITORY                  TAG         IMAGE ID       CREATED          SIZE
+     entmike/disco-diffusion-1   latest      29a7c4b114ec   32 minutes ago   15.1GB
+     nvcr.io/nvidia/pytorch      22.03-py3   4730bc516b92   7 weeks ago      14.6GB
      ```
      
 ## Running a test command:
