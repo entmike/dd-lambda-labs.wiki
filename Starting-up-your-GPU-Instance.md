@@ -36,6 +36,7 @@ STOP: Make sure you have completed the initial steps outlined in [First Time Set
      sudo mkdir /var/lib/docker
      sudo mount -o loop /home/ubuntu/disco-diffusion/docker.img /var/lib/docker
      sudo systemctl start docker
+     sudo docker pull entmike/disco-diffusion-1
      sudo docker images
      ```
    
