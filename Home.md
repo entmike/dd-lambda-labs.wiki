@@ -1,3 +1,7 @@
+# Disco Diffusion and RunPod
+
+ - [Setup](https://github.com/entmike/dd-lambda-labs/wiki/RP-Setup)
+
 # Disco Diffusion and Lambda Labs
 
 The purpose of this wiki to:
