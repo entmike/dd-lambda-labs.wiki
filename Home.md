@@ -1,6 +1,6 @@
 # Disco Diffusion and RunPod
 
- - [Setup](https://github.com/entmike/dd-lambda-labs/wiki/RP-Setup)
+ - [Setup](https://github.com/entmike/dd-lambda-labs/wiki/RunPod-Setup)
 
 # Disco Diffusion and Lambda Labs
 
