@@ -25,6 +25,12 @@
 18. You will be prompted to enter your token/password.  Use the password you specified in **Step 10** above.
 19. You are now in Jupyter Notebook within the RunPod Docker Container `entmike/disco-diffusion-1`!  Things may look familiar to you.
 
+## Commands
+
+### Run a batch from YAML
+
+`python disco.py --config_file=configs/xyz.yaml`
+
 ## Notes
 
 Unlike the Lambda Labs guide, at this point you do NOT have to type `sudo docker ...` commands.  All commands simply begin with `python discord.py` followed by any command-line arguments you wish to pass (or `--config_file=path/to/your/config.yaml`) for YAML args.
