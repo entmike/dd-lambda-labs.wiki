@@ -14,7 +14,7 @@
 7. Next, click **Customize Deployment**
 8. For **Docker Image Name**, change to `entmike/disco-diffusion-1`
 9. For **Pod Name**, call it whatever you want.
-10. For **Docker Command**, change to `jupyter lab --allow-root --no-browser --port=8888 --ip=* --ServerApp.token=yourpassword --ServerApp.allow_origin=* --ServerApp.preferred_dir=/workspace &`
+10. For **Docker Command**, change to `jupyter lab --allow-root --no-browser --port=8888 --ip=* --ServerApp.token=yourpassword --ServerApp.allow_origin=* --ServerApp.preferred_dir=/workspace`
 11. For **Expose HTTP Port**, change to `8888`
 12. For **Expose TCP Port**, change to `80`
 13. Click **Ok**
