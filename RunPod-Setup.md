@@ -22,8 +22,8 @@
 15. Click **Deploy Spot** or **Deploy On-Demand** depending on your preference.
 16. A modal popup will appear, click **My Pods**
 17. Click **Connect** and then click **Connect via HTTP**
-21. You will be prompted to enter your token/password.  Use the password you specified in **Step 10** above.
-22. You are now in Jupyter Notebook within the RunPod Docker Container `entmike/disco-diffusion-1`!  Things may look familiar to you.
+18. You will be prompted to enter your token/password.  Use the password you specified in **Step 10** above.
+19. You are now in Jupyter Notebook within the RunPod Docker Container `entmike/disco-diffusion-1`!  Things may look familiar to you.
 
 ## Notes
 
