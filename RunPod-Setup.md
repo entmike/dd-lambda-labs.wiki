@@ -21,25 +21,8 @@
 14. Click **Continue**
 15. Click **Deploy Spot** or **Deploy On-Demand** depending on your preference.
 16. A modal popup will appear, click **My Pods**
-17. Click **Logs** to bring up the Container Logs and System Logs.  You should see some output that ends like this example:
-
-    ```log
-    2022-05-21T21:39:17.374136158Z [I 21:39:17.374 LabApp] http://hostname:8888/?token=190b990bc7de08b2375d4c97428d0e956a1d327d8066e8d9
-    2022-05-21T21:39:17.374167186Z [I 21:39:17.374 LabApp] Use Control-C to stop this server and shut down all kernels (twice to skip confirmation).
-    2022-05-21T21:39:17.378755369Z [C 21:39:17.378 LabApp] 
-    2022-05-21T21:39:17.378773227Z     
-    2022-05-21T21:39:17.378779556Z     To access the notebook, open this file in a browser:
-    2022-05-21T21:39:17.378784196Z         file:///home/disco/.local/share/jupyter/runtime/nbserver-1-open.html
-    2022-05-21T21:39:17.378788687Z     Or copy and paste this URL:
-    2022-05-21T21:39:17.378792737Z         http://hostname:8888/?token=190b990bc7de08b2375d4c97428d0e956a1d327d8066e8d9
-    ```
-
-    Copy the **token** you see at the end of the URL in the log (e.g. `190b990bc7de08b2375d4c97428d0e956a1d327d8066e8d9` in the example above.)
-
-18. Close the logs window.
-19. Click **Connect**
-20. Click **Connect via HTTP**
-21. You will be prompted to enter your token.  Paste the token in and press **Enter**
+17. Click **Connect** and then click **Connect via HTTP**
+21. You will be prompted to enter your token/password.  Use the password you specified in **Step 10** above.
 22. You are now in Jupyter Notebook within the RunPod Docker Container `entmike/disco-diffusion-1`!  Things may look familiar to you.
 
 ## Notes
